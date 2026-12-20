@@ -40,20 +40,20 @@ pnpm preview
 
 ## 部署
 
-推送到 `main` 或手动触发 `.github/workflows/deploy.yml` 时，会分别部署到 GitHub Pages 和 Cloudflare Workers。
-
 ### GitHub Pages
 
+- 推送到 `main` 或手动触发 `.github/workflows/deploy.yml` 时，自动部署到 GitHub Pages。
 - 在仓库 `Settings → Pages → Build and deployment` 中把 `Source` 设为 `GitHub Actions`（首次需要）。
 - 构建时使用 `VITE_BASE_PATH=/miband-proto-forge/`，站点地址为 <https://th-dd.github.io/miband-proto-forge/>。
 - 如果以后绑定自定义域名，把工作流中的 `VITE_BASE_PATH` 改为 `/`。
 
 ### Cloudflare Workers
 
-- 在仓库 `Settings → Secrets and variables → Actions` 中配置：
-  - `CLOUDFLARE_API_TOKEN`：Cloudflare API Token，至少包含 Workers Scripts 编辑权限。
-  - `CLOUDFLARE_ACCOUNT_ID`：Cloudflare 账户 ID。
-- 静态资源目录和 Worker 名称配置在 `wrangler.jsonc`。
+- 在 Cloudflare Dashboard 的 **Workers & Pages → Create application → GitHub** 中连接本仓库，不需要 GitHub Actions Secrets。
+- Worker 名称设为 `miband-proto-forge`，需与 `wrangler.jsonc` 中的 `name` 一致。
+- 生产分支选择 `main`，构建命令填 `pnpm build`，部署命令使用默认的 `npx wrangler deploy`。
+ - `wrangler` 固定在 `package.json` 的 `devDependencies` 中，Cloudflare 构建会使用该版本。
+- 静态资源目录和 SPA fallback 配置在 `wrangler.jsonc`。
 
 ## 使用流程
 
