@@ -38,6 +38,23 @@ pnpm preview
 # 或 npm run preview
 ```
 
+## 部署
+
+推送到 `main` 或手动触发 `.github/workflows/deploy.yml` 时，会分别部署到 GitHub Pages 和 Cloudflare Workers。
+
+### GitHub Pages
+
+- 在仓库 `Settings → Pages → Build and deployment` 中把 `Source` 设为 `GitHub Actions`（首次需要）。
+- 构建时使用 `VITE_BASE_PATH=/miband-proto-forge/`，站点地址为 <https://th-dd.github.io/miband-proto-forge/>。
+- 如果以后绑定自定义域名，把工作流中的 `VITE_BASE_PATH` 改为 `/`。
+
+### Cloudflare Workers
+
+- 在仓库 `Settings → Secrets and variables → Actions` 中配置：
+  - `CLOUDFLARE_API_TOKEN`：Cloudflare API Token，至少包含 Workers Scripts 编辑权限。
+  - `CLOUDFLARE_ACCOUNT_ID`：Cloudflare 账户 ID。
+- 静态资源目录和 Worker 名称配置在 `wrangler.jsonc`。
+
 ## 使用流程
 
 1. 选择设备型号和模板。

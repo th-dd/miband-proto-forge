@@ -977,7 +977,10 @@ const loadTemplateImage = async (template: ProtoTemplate) => {
   const state = templateImages.value[path];
 
   try {
-    const image = await loadImage(path, value => state.progress = value);
+    const image = await loadImage(
+      `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`,
+      value => state.progress = value,
+    );
     templateImageSizes.value[path] = {
       width: image.naturalWidth,
       height: image.naturalHeight,
